@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外卖评价工作台 · 陶仙居</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js">
+</script>
+<body class="app19">
+<header>
+<strong>
+<i>陶</i>陶仙居　<span>外卖评价</span>
+</strong>
+<button id="themeToggle" type="button">深色模式</button>
+</header>
+<main inert>
+<div class="heading">
+<div>
+<h1>评价收件箱</h1>
+<small>先看需要跟进的差评，逐条核对回复。</small>
+</div>
+<aside id="state" role="status">读取中…</aside>
+</div>
+<div role="status" id="note">
+</div>
+<section class="hero row" id="counts">
+</section>
+<button id="priority" hidden onclick="priority()">
+</button>
+<div class="grid">
+<div>
+<section class="stack">
+<textarea id="text" rows="2" placeholder="粘贴去标识评价，每行一条，开头可写 1星 至 5星">
+</textarea>
+<button onclick="add()" class="primary">读入并分类</button>
+<small>内含 50 条模拟评价。仅导入脱敏内容，回复仅作模拟。</small>
+</section>
+<section>
+<div class="row">
+<select id="filter" aria-label="筛选分类" onchange="pick()">
+<option>全部</option>
+<option>差评</option>
+<option>中评</option>
+<option>好评</option>
+</select>
+<label>
+<input id="pending" type="checkbox" onchange="pick()">只看待回复</label>
+</div>
+<div class="refine">
+<input id="reviewQuery" type="search" placeholder="评价关键词" oninput="pick()">
+<select id="stageFilter" aria-label="处理进度" onchange="pick()">
+<option>全部进度</option>
+<option>待跟进</option>
+<option>已解决</option>
+<option>食安优先</option>
+<option>已存草稿</option>
+</select>
+<output id="matched">
+</output>
+</div>
+<hr>
+<div class="stack"  id="list">
+</div>
+</section>
+</div>
+<div>
+<section id="edit">
+</section>
+<button onclick="resetDemo()">恢复模拟收件箱</button>
+</div>
+</div>
+</main>
+<script src="app.js">
+</script>
+</body>
+</html>
